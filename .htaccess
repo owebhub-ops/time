@@ -1,0 +1,150 @@
+# ============================================================
+#  OWH Time — Root .htaccess
+#  Security + Asset Serving + Routing + Headers
+#  Deployment: time.onlinewebhub.com (subdomain at domain root)
+# ============================================================
+
+Options -Indexes -MultiViews +FollowSymLinks
+
+# ── 1. BLOCK SENSITIVE FILES ────────────────────────────────
+<FilesMatch "^(\.env(\..*)?|\.git.*|composer\.(json|lock)|package(-lock)?\.json|\.htaccess|\.htpasswd|\.DS_Store|Thumbs\.db|phpunit\.xml.*|\.editorconfig|\.gitignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "(\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|old|orig|save|tmp|temp)$|~$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── 2. ALL REWRITE RULES (single block, guaranteed order) ───
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # No RewriteBase — implicit "/" under time.onlinewebhub.com.
+    # Apache infers the subdomain root automatically.
+
+    # ── 2a. Security — block dangerous paths ────────────────
+
+    # Block dotfiles EXCEPT .well-known (SSL / ACME / Apple Pay)
+    RewriteCond %{REQUEST_URI} !/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block source directories from direct access
+    RewriteRule ^(app|config|storage|templates|database|tests|docs|vendor)/ - [F,L]
+
+    # Reject null bytes, encoded traversal, backslashes, angle brackets, quotes, backticks
+    RewriteCond %{REQUEST_URI} (%00|%2e%2e|%5c|%3c|%3e|%22|%60) [NC]
+    RewriteRule ^ - [F,L]
+
+    # Reject path traversal segments
+    RewriteCond %{REQUEST_URI} (//|/\.\.?$|/\.\.?/|/\.\.[/?#])
+    RewriteRule ^ - [F,L]
+
+    # ── 2b. Canonicalize — strip trailing slash on non-directories ──
+    # /about/ → /about   (301)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ $1 [R=301,L]
+
+    # ── 2c. Query-string policy ─────────────────────────────
+    # Query strings are ALLOWED (especially /search, /plan?cities=… and
+    # /api/*). Policy is enforced by controllers where it matters —
+    # .htaccess must not reject them globally.
+
+    # ── 2d. Public assets (URL root mirrors public/) ────────
+    RewriteRule ^assets/(.*)$   public/assets/$1   [L]
+    RewriteRule ^images/(.*)$   public/images/$1   [L]
+
+    # ── 2e. Well-known files ────────────────────────────────
+    # Serve from project root if the file exists there.
+    # Only rewrite to public/ when the root copy is missing.
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^robots\.txt$           public/robots.txt           [L]
+
+    # /sitemap.xml is generated dynamically by SitemapController — no rewrite.
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^llms\.txt$             public/llms.txt             [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^site\.webmanifest$     public/site.webmanifest     [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^sw\.js$                public/sw.js                [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^browserconfig\.xml$    public/browserconfig.xml    [L]
+
+    # ── 2f. Favicons ────────────────────────────────────────
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^favicon\.(ico|svg|png)$ public/assets/images/favicon.$1 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(apple-touch-icon|android-chrome-[0-9]+x[0-9]+|mstile-[0-9]+x[0-9]+|safari-pinned-tab)\.(png|svg)$ \
+                                        public/assets/images/$1.$2  [L]
+
+    # ── 2g. Front controller ────────────────────────────────
+    # Anything that isn't a real file or directory goes to index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# ── 3. SECURITY HEADERS ─────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # CSP: self + the two CDNs the layout loads (Font Awesome, SweetAlert2,
+    # html2canvas, Google Fonts). No inline EXECUTED scripts; JSON-LD data
+    # blocks (application/ld+json) are not JavaScript and are unaffected.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# ── 4. CACHE HEADERS (assets) ───────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                  "access plus 1 year"
+    ExpiresByType application/javascript    "access plus 1 year"
+    ExpiresByType image/svg+xml             "access plus 1 month"
+    ExpiresByType image/png                 "access plus 1 month"
+    ExpiresByType image/jpeg                "access plus 1 month"
+    ExpiresByType image/x-icon              "access plus 1 year"
+    ExpiresByType font/woff2                "access plus 1 year"
+    ExpiresByType application/manifest+json "access plus 1 week"
+    ExpiresByType text/plain                "access plus 1 day"
+    ExpiresByType application/xml           "access plus 1 day"
+</IfModule>
+
+# ── 5. COMPRESSION ──────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/manifest+json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ── 6. MIME TYPES ───────────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType image/x-icon              .ico
+    AddType image/svg+xml             .svg
+    AddType text/plain                .txt .md .markdown
+    AddType application/xml           .xml
+</IfModule>

@@ -1,0 +1,21 @@
+# robots.txt — OWH Time (time.onlinewebhub.com)
+
+User-agent: *
+Allow: /
+Allow: /city/
+Allow: /timezone/
+Allow: /convert
+Allow: /plan
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /storage/
+Disallow: /app/
+Disallow: /config/
+Disallow: /database/
+Disallow: /.env
+Disallow: /.git/
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,45 @@
+# OnlineWebHub Calculators
+
+> Professional-grade calculators for finance, health, science and everyday decisions.
+> Free to use, no accounts, no ads, no tracking. All calculations run in the browser.
+
+OnlineWebHub Calculators is a free suite of 12 web-based calculators covering
+arithmetic, finance, health and date math. Every formula is documented and reviewed
+against primary sources. No sign-up is required, and no calculation inputs are stored
+on the server.
+
+## Core pages
+
+- [Home](https://onlinewebhub.com/calculator/): Directory of all calculators with search.
+- [About](https://onlinewebhub.com/calculator/about): Who we are, why we built this, and our accuracy commitments.
+- [Contact](https://onlinewebhub.com/calculator/contact): Support form and info@onlinewebhub.com.
+- [FAQ](https://onlinewebhub.com/calculator/faq): Common questions about accuracy, privacy and usage.
+- [Privacy Policy](https://onlinewebhub.com/calculator/privacy): What we collect (very little) and why.
+- [Terms of Service](https://onlinewebhub.com/calculator/terms): Usage rules and disclaimers.
+- [Cookie Policy](https://onlinewebhub.com/calculator/cookies): The two cookies we set.
+
+## Calculators
+
+- [Basic Calculator](https://onlinewebhub.com/calculator/calculator/basic): Addition, subtraction, multiplication, division.
+- [Scientific Calculator](https://onlinewebhub.com/calculator/calculator/scientific): Trigonometry, powers, logarithms, constants.
+- [Percentage Calculator](https://onlinewebhub.com/calculator/calculator/percentage): Percentages, increases, decreases, differences.
+- [Loan / EMI Calculator](https://onlinewebhub.com/calculator/calculator/loan): Monthly payment and total interest from principal, rate and term.
+- [BMI Calculator](https://onlinewebhub.com/calculator/calculator/bmi): Body Mass Index from height and weight, with WHO categories.
+- [Age Calculator](https://onlinewebhub.com/calculator/calculator/age): Exact age in years, months and days from a birth date.
+- [Unit Converter](https://onlinewebhub.com/calculator/calculator/unit): Length, weight, temperature conversions.
+- [Currency Converter](https://onlinewebhub.com/calculator/calculator/currency): Mock exchange rates between common currencies.
+- [Date Difference](https://onlinewebhub.com/calculator/calculator/date-diff): Days, weeks and months between two dates.
+- [Tax Calculator](https://onlinewebhub.com/calculator/calculator/tax): Compute tax on price or salary.
+- [Tip Splitter](https://onlinewebhub.com/calculator/calculator/tip): Split a bill and tip across people.
+- [GPA Calculator](https://onlinewebhub.com/calculator/calculator/gpa): Weighted GPA from grades and credits.
+
+## Contact
+
+- Email: info@onlinewebhub.com
+- Website: https://onlinewebhub.com
+- Response time: 1–2 business days
+
+## Optional
+
+- [Source notes](https://onlinewebhub.com/calculator/about): Each calculator's formula and source are documented on its page.
+- [Sitemap](https://onlinewebhub.com/sitemap.xml): Full URL list.

@@ -1,0 +1,112 @@
+{
+  "name": "OnlineWebHub Calculators",
+  "version": "1.0.0",
+  "description": "Free online calculators for finance, health, science and everyday math — exposed as MCP tools for AI agents.",
+  "endpoint": "https://onlinewebhub.com/calculator/.well-known/mcp/",
+  "capabilities": {
+    "tools": [
+      {
+        "name": "calculate",
+        "description": "Perform a basic arithmetic calculation (add, subtract, multiply, divide).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "string",
+              "description": "Arithmetic expression to evaluate (e.g., \"2 + 3 * 4\")"
+            }
+          },
+          "required": ["expression"]
+        }
+      },
+      {
+        "name": "calculate_bmi",
+        "description": "Calculate Body Mass Index (BMI) from height and weight.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number",
+              "description": "Height in centimeters"
+            },
+            "weight": {
+              "type": "number",
+              "description": "Weight in kilograms"
+            }
+          },
+          "required": ["height", "weight"]
+        }
+      },
+      {
+        "name": "calculate_loan",
+        "description": "Calculate monthly loan payment (EMI) and total interest.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "principal": {
+              "type": "number",
+              "description": "Loan amount (principal)"
+            },
+            "annualRate": {
+              "type": "number",
+              "description": "Annual interest rate (percentage, e.g., 8.5 for 8.5%)"
+            },
+            "years": {
+              "type": "number",
+              "description": "Loan term in years"
+            }
+          },
+          "required": ["principal", "annualRate", "years"]
+        }
+      },
+      {
+        "name": "calculate_percentage",
+        "description": "Calculate percentages, increases, decreases, and differences.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["percent_of", "increase", "decrease", "difference"],
+              "description": "Type of percentage calculation"
+            },
+            "value": {
+              "type": "number",
+              "description": "Base value"
+            },
+            "percent": {
+              "type": "number",
+              "description": "Percentage value"
+            },
+            "value2": {
+              "type": "number",
+              "description": "Second value (for difference calculation)"
+            }
+          },
+          "required": ["type", "value"]
+        }
+      }
+    ],
+    "resources": [
+      {
+        "name": "Calculator Directory",
+        "description": "List of all available calculators",
+        "uri": "https://onlinewebhub.com/calculator/",
+        "mimeType": "text/html"
+      },
+      {
+        "name": "LLMs.txt",
+        "description": "Machine-readable summary of the site for LLM consumption",
+        "uri": "https://onlinewebhub.com/calculator/llms.txt",
+        "mimeType": "text/markdown"
+      }
+    ],
+    "prompts": []
+  },
+  "contact": {
+    "name": "OnlineWebHub Support",
+    "email": "info@onlinewebhub.com",
+    "url": "https://onlinewebhub.com/calculator/contact"
+  },
+  "license": "MIT"
+}
