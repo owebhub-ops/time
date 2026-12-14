@@ -1,6 +1,7 @@
 # robots.txt — OWH Time (time.onlinewebhub.com)
 
 User-agent: *
+Content-Signal: search=yes, ai-train=no, ai-input=yes
 Allow: /
 Allow: /city/
 Allow: /timezone/

@@ -19,8 +19,8 @@ class LegalController
     {
         $this->renderLegal('faq', [
             'title'           => 'Frequently Asked Questions',
-            'metaDescription' => 'Answers to common questions about our calculators, accuracy, privacy and support.',
-            'metaKeywords'    => 'calculator faq, help, questions, support',
+            'metaDescription' => 'Answers to common questions about our time and date tools, accuracy, privacy and support.',
+            'metaKeywords'    => 'time tool faq, timezone help, questions, support',
             'canonical'       => base_url('faq'),
             'robots'          => 'index, follow',
             'ogType'          => 'website',
@@ -31,18 +31,18 @@ class LegalController
                 'mainEntity' => [
                     [
                         '@type'          => 'Question',
-                        'name'           => 'Are your calculators free to use?',
+                        'name'           => 'Are your time tools free to use?',
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
-                            'text'  => 'Yes. All calculators are completely free, with no accounts, no ads and no usage limits.',
+                            'text'  => 'Yes. All time and date tools are completely free, with no accounts, no ads and no usage limits.',
                         ],
                     ],
                     [
                         '@type'          => 'Question',
-                        'name'           => 'How accurate are the results?',
+                        'name'           => 'How accurate are the time zone conversions?',
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
-                            'text'  => 'Every formula is reviewed against primary sources such as published tax brackets, standard BMI thresholds and verified EMI schedules. Where assumptions apply, we document them.',
+                            'text'  => 'Time zone data is sourced from the IANA tz database and refreshed with each release. Daylight-saving transitions and historical offsets are handled per-zone. Where assumptions apply, we document them on the tool page.',
                         ],
                     ],
                     [
@@ -50,15 +50,23 @@ class LegalController
                         'name'           => 'Do you store what I calculate?',
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
-                            'text'  => 'No. Calculations run entirely in your browser. We do not store your inputs or share them with third parties.',
+                            'text'  => 'No. Time and date calculations run entirely in your browser. We do not store your inputs or share them with third parties.',
                         ],
                     ],
                     [
                         '@type'          => 'Question',
-                        'name'           => 'Can I use these calculators for financial decisions?',
+                        'name'           => 'Can I rely on these tools for scheduling?',
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
-                            'text'  => 'The calculators are provided for informational purposes. They are not a substitute for professional financial, medical or legal advice.',
+                            'text'  => 'The tools are provided for informational and planning purposes. For contractual or legal deadlines, always confirm against an authoritative source in the relevant jurisdiction.',
+                        ],
+                    ],
+                    [
+                        '@type'          => 'Question',
+                        'name'           => 'Why does my city show a different offset than expected?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text'  => 'Cities follow the time zone rules of their governing region, which can change (e.g. DST or policy changes). We sync with the IANA database on each release; if you spot a stale offset, email info@onlinewebhub.com.',
                         ],
                     ],
                 ],
@@ -83,7 +91,7 @@ class LegalController
     {
         $this->renderLegal('terms', [
             'title'           => 'Terms of Service',
-            'metaDescription' => 'The terms that govern your use of our website and calculators.',
+            'metaDescription' => 'The terms that govern your use of our website and time tools.',
             'metaKeywords'    => 'terms of service, terms of use, legal',
             'canonical'       => base_url('terms'),
             'robots'          => 'index, follow',

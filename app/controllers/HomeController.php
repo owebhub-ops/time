@@ -7,84 +7,84 @@ use App\Libraries\View;
 
 class HomeController
 {
-    /** Bump when the calculator catalogue changes — feeds `dateModified`. */
+    /** Bump when the time-tool catalogue changes — feeds `dateModified`. */
     private const CATALOG_UPDATED = '2025-01-01';
 
     public function index(): void
     {
         $tools = [
-            ['name' => 'World Clock', 'icon' => '🌍', 'slug' => 'world-clock', 'desc' => 'Live time in 50+ cities and capitals.', 'tags' => 'clock timezone world time'],
-            ['name' => 'Time Zone Converter', 'icon' => '🌐', 'slug' => 'timezone', 'desc' => 'Convert a time between any two zones.', 'tags' => 'timezone convert gmt utc ist est'],
-            ['name' => 'Countdown Timer', 'icon' => '⏳', 'slug' => 'countdown', 'desc' => 'Count down to a date, event or deadline.', 'tags' => 'countdown timer event deadline'],
-            ['name' => 'Stopwatch', 'icon' => '⏱️', 'slug' => 'stopwatch', 'desc' => 'Precise stopwatch with lap tracking.', 'tags' => 'stopwatch timer lap'],
-            ['name' => 'Date Difference', 'icon' => '📅', 'slug' => 'date-diff', 'desc' => 'Days, weeks and months between two dates.', 'tags' => 'date difference days between'],
-            ['name' => 'Age Calculator', 'icon' => '🎂', 'slug' => 'age', 'desc' => 'Exact age in years, months, days, hours.', 'tags' => 'age birthday years old'],
-            ['name' => 'Unix Timestamp', 'icon' => '🔢', 'slug' => 'timestamp', 'desc' => 'Convert between Unix time and human dates.', 'tags' => 'unix timestamp epoch convert'],
-            ['name' => 'Week Number', 'icon' => '🗓️', 'slug' => 'week-number', 'desc' => 'ISO week number, week start/end, quarter.', 'tags' => 'week number iso calendar'],
-            ['name' => 'Time Calculator', 'icon' => '➕', 'slug' => 'time-calc', 'desc' => 'Add or subtract hours, minutes and seconds.', 'tags' => 'add time hours minutes seconds'],
-            ['name' => 'Moon Phase', 'icon' => '🌙', 'slug' => 'moon-phase', 'desc' => "Today's lunar phase and next new/full moon.", 'tags' => 'moon phase lunar calendar'],
-            ['name' => 'Sunrise / Sunset', 'icon' => '🌅', 'slug' => 'sun-times', 'desc' => 'Sunrise, sunset and daylight for your location.', 'tags' => 'sunrise sunset daylight dawn dusk'],
-            ['name' => 'Working Days', 'icon' => '💼', 'slug' => 'working-days', 'desc' => 'Business days between two dates, holiday-aware.', 'tags' => 'working days business holiday'],
+            ['name' => 'World Clock',            'icon' => '🌍', 'slug' => 'world-clock',   'desc' => 'Live time in 50+ cities and capitals.',                   'tags' => 'clock timezone world time'],
+            ['name' => 'Time Zone Converter',    'icon' => '🌐', 'slug' => 'timezone',      'desc' => 'Convert a time between any two zones.',                   'tags' => 'timezone convert gmt utc ist est'],
+            ['name' => 'Countdown Timer',        'icon' => '⏳', 'slug' => 'countdown',     'desc' => 'Count down to a date, event or deadline.',                 'tags' => 'countdown timer event deadline'],
+            ['name' => 'Stopwatch',              'icon' => '⏱️', 'slug' => 'stopwatch',     'desc' => 'Precise stopwatch with lap tracking.',                     'tags' => 'stopwatch timer lap'],
+            ['name' => 'Date Difference',        'icon' => '📅', 'slug' => 'date-diff',     'desc' => 'Days, weeks and months between two dates.',                'tags' => 'date difference days between'],
+            ['name' => 'Age Calculator',         'icon' => '🎂', 'slug' => 'age',           'desc' => 'Exact age in years, months, days, hours.',                 'tags' => 'age birthday years old'],
+            ['name' => 'Unix Timestamp',         'icon' => '🔢', 'slug' => 'timestamp',     'desc' => 'Convert between Unix time and human dates.',               'tags' => 'unix timestamp epoch convert'],
+            ['name' => 'Week Number',            'icon' => '🗓️', 'slug' => 'week-number',   'desc' => 'ISO week number, week start/end, quarter.',                'tags' => 'week number iso calendar'],
+            ['name' => 'Time Calculator',        'icon' => '➕', 'slug' => 'time-calc',     'desc' => 'Add or subtract hours, minutes and seconds.',              'tags' => 'add time hours minutes seconds'],
+            ['name' => 'Moon Phase',             'icon' => '🌙', 'slug' => 'moon-phase',    'desc' => "Today's lunar phase and next new/full moon.",              'tags' => 'moon phase lunar calendar'],
+            ['name' => 'Sunrise / Sunset',       'icon' => '🌅', 'slug' => 'sun-times',     'desc' => 'Sunrise, sunset and daylight for your location.',           'tags' => 'sunrise sunset daylight dawn dusk'],
+            ['name' => 'Working Days',           'icon' => '💼', 'slug' => 'working-days',  'desc' => 'Business days between two dates, holiday-aware.',           'tags' => 'working days business holiday'],
         ];
 
         View::render('frontend/home', [
             'appName' => config('app.name', 'OWH Time'),
-            'tools' => $tools,
+            'tools'   => $tools,
 
-            'title' => 'Time Tools — World Clock, Timezone Converter, Timers',
+            'title'           => 'Time Tools — World Clock, Timezone Converter, Timers',
             'metaDescription' => 'Free time and date tools: world clock, timezone converter, countdown timer, date difference, Unix timestamp and more. No sign-up.',
-            'metaKeywords' => 'world clock, timezone converter, countdown timer, stopwatch, unix timestamp, time calculator, date difference',
-            'canonical' => base_url('/'),
-            'robots' => 'index, follow, max-image-preview:large',
-            'ogType' => 'website',
-            'ogImage' => asset_url('images/og-time.png'),
-            'ogImageAlt' => 'OWH Time — free time and date tools',
+            'metaKeywords'    => 'world clock, timezone converter, countdown timer, stopwatch, unix timestamp, time calculator, date difference',
+            'canonical'       => base_url('/'),
+            'robots'          => 'index, follow, max-image-preview:large',
+            'ogType'          => 'website',
+            'ogImage'         => asset_url('images/og-time.png'),
+            'ogImageAlt'      => 'OWH Time — free time and date tools',
             'jsonLd' => [
                 '@context' => 'https://schema.org',
                 '@graph' => [
                     [
                         '@type' => 'Organization',
-                        '@id' => base_url('/') . '#organization',
-                        'name' => config('app.name', 'OWH Time'),
-                        'url' => base_url('/'),
-                        'logo' => [
-                            '@type' => 'ImageObject',
-                            'url' => asset_url('images/android-chrome-512x512.png'),
-                            'width' => 512,
+                        '@id'   => base_url('/') . '#organization',
+                        'name'  => config('app.name', 'OWH Time'),
+                        'url'   => base_url('/'),
+                        'logo'  => [
+                            '@type'  => 'ImageObject',
+                            'url'    => asset_url('images/android-chrome-512x512.png'),
+                            'width'  => 512,
                             'height' => 512,
                         ],
                     ],
                     [
-                        '@type' => 'WebSite',
-                        '@id' => base_url('/') . '#website',
-                        'url' => base_url('/'),
-                        'name' => config('app.name', 'OWH Time'),
+                        '@type'       => 'WebSite',
+                        '@id'         => base_url('/') . '#website',
+                        'url'         => base_url('/'),
+                        'name'        => config('app.name', 'OWH Time'),
                         'description' => 'Free time and date tools for world clocks, timezone conversion, timers and more.',
-                        'inLanguage' => 'en',
-                        'publisher' => ['@id' => base_url('/') . '#organization'],
+                        'inLanguage'  => 'en',
+                        'publisher'   => ['@id' => base_url('/') . '#organization'],
                     ],
                     [
-                        '@type' => 'WebPage',
-                        '@id' => base_url('/') . '#webpage',
-                        'url' => base_url('/'),
-                        'name' => 'Time Tools — World Clock, Timezone Converter, Timers',
-                        'description' => 'Free time and date tools: world clock, timezone converter, countdown timer and more.',
-                        'inLanguage' => 'en',
-                        'isPartOf' => ['@id' => base_url('/') . '#website'],
-                        'about' => ['@id' => base_url('/') . '#organization'],
+                        '@type'             => 'WebPage',
+                        '@id'               => base_url('/') . '#webpage',
+                        'url'               => base_url('/'),
+                        'name'              => 'Time Tools — World Clock, Timezone Converter, Timers',
+                        'description'       => 'Free time and date tools: world clock, timezone converter, countdown timer and more.',
+                        'inLanguage'        => 'en',
+                        'isPartOf'          => ['@id' => base_url('/') . '#website'],
+                        'about'             => ['@id' => base_url('/') . '#organization'],
                         'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => asset_url('images/og-time.png')],
                     ],
                     [
-                        '@type' => 'ItemList',
-                        '@id' => base_url('/') . '#tool-list',
-                        'name' => 'Time Tool Directory',
-                        'numberOfItems' => count($tools),
+                        '@type'           => 'ItemList',
+                        '@id'             => base_url('/') . '#tool-list',
+                        'name'            => 'Time Tool Directory',
+                        'numberOfItems'   => count($tools),
                         'itemListElement' => array_map(
                             static fn(array $t, int $i) => [
-                                '@type' => 'ListItem',
+                                '@type'    => 'ListItem',
                                 'position' => $i + 1,
-                                'url' => base_url('time/' . $t['slug']),
-                                'name' => $t['name'],
+                                'url'      => base_url('time/' . $t['slug']),
+                                'name'     => $t['name'],
                             ],
                             $tools,
                             array_keys($tools)
@@ -100,33 +100,33 @@ class HomeController
         $url = base_url('about');
 
         View::render('frontend/about', [
-            'title' => 'About Us — Why We Build Free Calculators',
-            'metaDescription' => 'Independent, ad-free calculators with transparent formulas. Learn our accuracy standards, privacy stance and how the suite is built.',
-            'metaKeywords' => 'about onlinewebhub, calculator accuracy, privacy-first tools',
-            'canonical' => $url,
-            'robots' => 'index, follow, max-image-preview:large',
-            'ogType' => 'website',
-            'ogImage' => asset_url('images/og-about.png'),
-            'ogImageAlt' => 'About OnlineWebHub Calculators',
+            'title'           => 'About Us — Why We Build Free Time Tools',
+            'metaDescription' => 'Independent, ad-free time and date tools with transparent methods. Learn our accuracy standards, privacy stance and how the suite is built.',
+            'metaKeywords'    => 'about onlinewebhub, time tool accuracy, privacy-first time tools',
+            'canonical'       => $url,
+            'robots'          => 'index, follow, max-image-preview:large',
+            'ogType'          => 'website',
+            'ogImage'         => asset_url('images/og-about.png'),
+            'ogImageAlt'      => 'About OWH Time',
             'jsonLd' => [
                 '@context' => 'https://schema.org',
                 '@graph' => [
                     [
-                        '@type' => 'AboutPage',
-                        '@id' => $url . '#webpage',
-                        'url' => $url,
-                        'name' => 'About Us — Why We Build Free Calculators',
-                        'description' => 'Independent, ad-free calculators with transparent formulas and documented assumptions.',
-                        'inLanguage' => 'en',
+                        '@type'        => 'AboutPage',
+                        '@id'          => $url . '#webpage',
+                        'url'          => $url,
+                        'name'         => 'About Us — Why We Build Free Time Tools',
+                        'description'  => 'Independent, ad-free time and date tools with transparent methods and documented assumptions.',
+                        'inLanguage'   => 'en',
                         'dateModified' => self::CATALOG_UPDATED,
-                        'isPartOf' => ['@id' => base_url('/') . '#website'],
-                        'about' => ['@id' => base_url('/') . '#organization'],
+                        'isPartOf'     => ['@id' => base_url('/') . '#website'],
+                        'about'        => ['@id' => base_url('/') . '#organization'],
                     ],
                     [
-                        '@type' => 'BreadcrumbList',
-                        '@id' => $url . '#breadcrumb',
+                        '@type'           => 'BreadcrumbList',
+                        '@id'             => $url . '#breadcrumb',
                         'itemListElement' => [
-                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => base_url('/')],
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home',  'item' => base_url('/')],
                             ['@type' => 'ListItem', 'position' => 2, 'name' => 'About', 'item' => $url],
                         ],
                     ],
@@ -137,9 +137,9 @@ class HomeController
 
     public function contact(): void
     {
-        $flash = $_SESSION['flash'] ?? null;
+        $flash  = $_SESSION['flash']  ?? null;
         $errors = $_SESSION['errors'] ?? [];
-        $old = $_SESSION['old'] ?? [];
+        $old    = $_SESSION['old']    ?? [];
         unset($_SESSION['flash'], $_SESSION['errors'], $_SESSION['old']);
 
         $_SESSION['contact_form_ts'] = time();
@@ -147,58 +147,58 @@ class HomeController
         $url = base_url('contact');
 
         View::render('frontend/contact', [
-            'title' => 'Contact Us — Support & Feedback',
-            'metaDescription' => 'Questions about a calculator, a wrong result, or a partnership idea? Email info@onlinewebhub.com — we reply within 1–2 business days.',
-            'metaKeywords' => 'contact calculator support, feedback, report bug',
-            'canonical' => $url,
-            'robots' => 'index, follow, max-image-preview:large',
-            'ogType' => 'website',
-            'ogImage' => asset_url('images/og-contact.png'),
-            'ogImageAlt' => 'Contact OnlineWebHub Calculators',
+            'title'           => 'Contact Us — Support & Feedback',
+            'metaDescription' => 'Questions about a time tool, a wrong result, or a partnership idea? Email info@onlinewebhub.com — we reply within 1–2 business days.',
+            'metaKeywords'    => 'contact time tool support, feedback, report bug',
+            'canonical'       => $url,
+            'robots'          => 'index, follow, max-image-preview:large',
+            'ogType'          => 'website',
+            'ogImage'         => asset_url('images/og-contact.png'),
+            'ogImageAlt'      => 'Contact OWH Time',
             'jsonLd' => [
                 '@context' => 'https://schema.org',
                 '@graph' => [
                     [
-                        '@type' => 'ContactPage',
-                        '@id' => $url . '#webpage',
-                        'url' => $url,
-                        'name' => 'Contact Us — Support & Feedback',
+                        '@type'       => 'ContactPage',
+                        '@id'         => $url . '#webpage',
+                        'url'         => $url,
+                        'name'        => 'Contact Us — Support & Feedback',
                         'description' => 'Get in touch for support, feedback or partnership inquiries.',
-                        'inLanguage' => 'en',
-                        'isPartOf' => ['@id' => base_url('/') . '#website'],
-                        'about' => ['@id' => base_url('/') . '#organization'],
-                        'mainEntity' => [
-                            '@type' => 'Organization',
-                            'name' => config('app.name', 'OnlineWebHub Calculators'),
-                            'email' => 'info@onlinewebhub.com',
+                        'inLanguage'  => 'en',
+                        'isPartOf'    => ['@id' => base_url('/') . '#website'],
+                        'about'       => ['@id' => base_url('/') . '#organization'],
+                        'mainEntity'  => [
+                            '@type'        => 'Organization',
+                            'name'         => config('app.name', 'OWH Time'),
+                            'email'        => 'info@onlinewebhub.com',
                             'contactPoint' => [
-                                '@type' => 'ContactPoint',
-                                'contactType' => 'customer support',
-                                'email' => 'info@onlinewebhub.com',
+                                '@type'             => 'ContactPoint',
+                                'contactType'       => 'customer support',
+                                'email'             => 'info@onlinewebhub.com',
                                 'availableLanguage' => ['en'],
                             ],
                         ],
                     ],
                     [
-                        '@type' => 'BreadcrumbList',
-                        '@id' => $url . '#breadcrumb',
+                        '@type'           => 'BreadcrumbList',
+                        '@id'             => $url . '#breadcrumb',
                         'itemListElement' => [
-                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => base_url('/')],
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home',    'item' => base_url('/')],
                             ['@type' => 'ListItem', 'position' => 2, 'name' => 'Contact', 'item' => $url],
                         ],
                     ],
                 ],
             ],
-            'flash' => $flash,
+            'flash'  => $flash,
             'errors' => $errors,
-            'old' => $old,
+            'old'    => $old,
         ]);
     }
 
     public function submitContact(): void
     {
-        $name = trim((string) ($_POST['name'] ?? ''));
-        $email = trim((string) ($_POST['email'] ?? ''));
+        $name    = trim((string) ($_POST['name']    ?? ''));
+        $email   = trim((string) ($_POST['email']   ?? ''));
         $message = trim((string) ($_POST['message'] ?? ''));
 
         // ---------- 1. Honeypot ----------
@@ -211,7 +211,7 @@ class HomeController
         $formTs = (int) ($_SESSION['contact_form_ts'] ?? 0);
         if ($formTs === 0 || (time() - $formTs) < 3) {
             $_SESSION['errors'] = ['Form submitted too quickly. Please try again.'];
-            $_SESSION['old'] = compact('name', 'email', 'message');
+            $_SESSION['old']    = compact('name', 'email', 'message');
             View::redirect('contact');
         }
         if ((time() - $formTs) > 1800) {
@@ -220,7 +220,7 @@ class HomeController
         }
 
         // ---------- 3. Rate limit ----------
-        $now = time();
+        $now  = time();
         $hits = $_SESSION['contact_hits'] ?? [];
         $hits = array_values(array_filter($hits, fn($t) => $now - $t < 600));
         if (count($hits) >= 3) {
@@ -266,19 +266,19 @@ class HomeController
         }
 
         if ($errors) {
-            $_SESSION['errors'] = $errors;
-            $_SESSION['old'] = compact('name', 'email', 'message');
+            $_SESSION['errors']         = $errors;
+            $_SESSION['old']            = compact('name', 'email', 'message');
             $_SESSION['contact_form_ts'] = time();
             View::redirect('contact');
         }
 
         // ---------- 5. Deliver ----------
-        $to = 'info@onlinewebhub.com';
-        $siteName = config('app.name', 'OnlineWebHub Calculators');
-        $subject = "New contact message from {$siteName}";
+        $to       = 'info@onlinewebhub.com';
+        $siteName = config('app.name', 'OWH Time');
+        $subject  = "New contact message from {$siteName}";
 
         $safeEmail = str_replace(["\r", "\n", '%0a', '%0d'], '', $email);
-        $safeName = str_replace(["\r", "\n"], '', $name);
+        $safeName  = str_replace(["\r", "\n"], '', $name);
 
         $body = "You received a new message from the contact form.\n\n"
             . "Name:    {$safeName}\n"
@@ -289,10 +289,10 @@ class HomeController
             . $message . "\n";
 
         $headers = [
-            'From' => "{$siteName} <no-reply@onlinewebhub.com>",
-            'Reply-To' => "{$safeName} <{$safeEmail}>",
+            'From'         => "{$siteName} <no-reply@onlinewebhub.com>",
+            'Reply-To'     => "{$safeName} <{$safeEmail}>",
             'Content-Type' => 'text/plain; charset=UTF-8',
-            'X-Mailer' => 'PHP/' . PHP_VERSION,
+            'X-Mailer'     => 'PHP/' . PHP_VERSION,
         ];
 
         $headerLines = '';
@@ -305,7 +305,7 @@ class HomeController
             $sent = @mail($to, $subject, $body, $headerLines);
         }
 
-        $logDir = BASE_PATH . '/storage/logs';
+        $logDir  = BASE_PATH . '/storage/logs';
         $logFile = $logDir . '/contact-' . date('Y-m-d') . '.log';
         if (is_dir($logDir) && is_writable($logDir)) {
             $entry = sprintf(

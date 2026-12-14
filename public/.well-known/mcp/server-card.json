@@ -1,103 +1,72 @@
 {
-  "name": "OnlineWebHub Calculators",
+  "name": "OWH Time",
   "version": "1.0.0",
-  "description": "Free online calculators for finance, health, science and everyday math — exposed as MCP tools for AI agents.",
-  "endpoint": "https://onlinewebhub.com/calculator/.well-known/mcp/",
+  "description": "DST-correct world clock, timezone converter and meeting planner — IANA database conversions exposed as MCP tools for AI agents.",
+  "endpoint": "https://time.onlinewebhub.com/.well-known/mcp/",
   "capabilities": {
     "tools": [
       {
-        "name": "calculate",
-        "description": "Perform a basic arithmetic calculation (add, subtract, multiply, divide).",
+        "name": "convert_time",
+        "description": "Convert a local datetime from one IANA timezone to one or more others (DST gap/fold aware).",
         "inputSchema": {
           "type": "object",
           "properties": {
-            "expression": {
-              "type": "string",
-              "description": "Arithmetic expression to evaluate (e.g., \"2 + 3 * 4\")"
-            }
+            "from": { "type": "string", "description": "Local datetime, e.g. 2026-06-15T15:00" },
+            "from_tz": { "type": "string", "description": "Source IANA timezone, e.g. Asia/Kolkata" },
+            "to": { "type": "string", "description": "Comma-separated target IANA timezones" }
           },
-          "required": ["expression"]
+          "required": ["from", "from_tz", "to"]
         }
       },
       {
-        "name": "calculate_bmi",
-        "description": "Calculate Body Mass Index (BMI) from height and weight.",
+        "name": "world_clock",
+        "description": "Current local time in an IANA timezone.",
         "inputSchema": {
           "type": "object",
           "properties": {
-            "height": {
-              "type": "number",
-              "description": "Height in centimeters"
-            },
-            "weight": {
-              "type": "number",
-              "description": "Weight in kilograms"
-            }
+            "tz": { "type": "string", "description": "IANA timezone, e.g. Asia/Tokyo" }
           },
-          "required": ["height", "weight"]
+          "required": ["tz"]
         }
       },
       {
-        "name": "calculate_loan",
-        "description": "Calculate monthly loan payment (EMI) and total interest.",
+        "name": "find_meeting_slots",
+        "description": "24-hour UTC planner grid for 2–8 cities: business-hours overlap, closest window and best slots.",
         "inputSchema": {
           "type": "object",
           "properties": {
-            "principal": {
-              "type": "number",
-              "description": "Loan amount (principal)"
-            },
-            "annualRate": {
-              "type": "number",
-              "description": "Annual interest rate (percentage, e.g., 8.5 for 8.5%)"
-            },
-            "years": {
-              "type": "number",
-              "description": "Loan term in years"
-            }
+            "cities": { "type": "string", "description": "Comma-separated city slugs, e.g. tokyo,london,new-york,delhi" },
+            "start": { "type": "integer", "description": "Business day start hour (local), default 9" },
+            "end": { "type": "integer", "description": "Business day end hour (local), default 18" },
+            "date": { "type": "string", "description": "Reference date YYYY-MM-DD" }
           },
-          "required": ["principal", "annualRate", "years"]
+          "required": ["cities"]
         }
       },
       {
-        "name": "calculate_percentage",
-        "description": "Calculate percentages, increases, decreases, and differences.",
+        "name": "search_cities",
+        "description": "Search the 320-city directory by name, country or IANA timezone.",
         "inputSchema": {
           "type": "object",
           "properties": {
-            "type": {
-              "type": "string",
-              "enum": ["percent_of", "increase", "decrease", "difference"],
-              "description": "Type of percentage calculation"
-            },
-            "value": {
-              "type": "number",
-              "description": "Base value"
-            },
-            "percent": {
-              "type": "number",
-              "description": "Percentage value"
-            },
-            "value2": {
-              "type": "number",
-              "description": "Second value (for difference calculation)"
-            }
+            "q": { "type": "string", "description": "Search query, e.g. tok" },
+            "limit": { "type": "integer", "description": "Max results, default 12" }
           },
-          "required": ["type", "value"]
+          "required": ["q"]
         }
       }
     ],
     "resources": [
       {
-        "name": "Calculator Directory",
-        "description": "List of all available calculators",
-        "uri": "https://onlinewebhub.com/calculator/",
+        "name": "World Clock",
+        "description": "Live world clock home page",
+        "uri": "https://time.onlinewebhub.com/",
         "mimeType": "text/html"
       },
       {
         "name": "LLMs.txt",
         "description": "Machine-readable summary of the site for LLM consumption",
-        "uri": "https://onlinewebhub.com/calculator/llms.txt",
+        "uri": "https://time.onlinewebhub.com/llms.txt",
         "mimeType": "text/markdown"
       }
     ],
@@ -106,7 +75,7 @@
   "contact": {
     "name": "OnlineWebHub Support",
     "email": "info@onlinewebhub.com",
-    "url": "https://onlinewebhub.com/calculator/contact"
+    "url": "https://time.onlinewebhub.com/contact"
   },
   "license": "MIT"
 }

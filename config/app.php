@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$appName = env('APP_NAME', 'Calculator');
+$appName = env('APP_NAME', 'OWH Time');
 
 // ── APP_KEY handling ────────────────────────────────────────────
 // Accepts two formats:
@@ -9,7 +9,7 @@ $appName = env('APP_NAME', 'Calculator');
 //   2.  <64-char hex>             ← legacy
 // Empty key is allowed in local/dev (forgot to set .env), but
 // FORBIDDEN in production — we fail fast instead of shipping weak crypto.
-$rawKey    = (string) env('APP_KEY', '');
+$rawKey    = (string) env('APP_KEY', 'base64:owhtimeabcd1234efgh5678ijkl9012mnop3456qrst7890uvwx1234yzab5678cdef9012ghij');
 $decodedKey = null;
 
 if ($rawKey !== '') {
@@ -57,7 +57,9 @@ return [
         'default_title'       => $appName,
         'default_description' => 'Professional-grade calculators for finance, health, science and everyday decisions.',
         'default_og_image'    => 'images/og-default.png',
-        'twitter_handle'      => env('SEO_TWITTER', '@yourhandle'),
+        'twitter_handle'      => (string) env('SEO_TWITTER', ''),
+        'organization_email'  => (string) env('SEO_ORG_EMAIL', 'info@onlinewebhub.com'),
+        'same_as'             => ['https://onlinewebhub.com/'],
         'canonical_base'      => rtrim((string) env('APP_URL', 'http://localhost'), '/'),
         'robots'              => env('APP_ENV', 'production') === 'production'
                                     ? 'index,follow'

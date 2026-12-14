@@ -1,18 +1,18 @@
 {
-    "name": "OnlineWebHub Calculators",
-    "short_name": "OWH Calc",
-    "description": "Professional-grade calculators for finance, health, science and everyday decisions.",
-    "id": "/calculator/",
-    "start_url": "/calculator/",
-    "scope": "/calculator/",
+    "name": "OWH Time — Time & Date Tools",
+    "short_name": "OWH Time",
+    "description": "Free time and date tools: world clock, time zone converter, countdown timer, stopwatch, date difference, Unix timestamp, sunrise/sunset and more.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "display_override": ["standalone", "minimal-ui", "browser"],
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "background_color": "#f8fafc",
     "theme_color": "#4f46e5",
     "lang": "en",
     "dir": "ltr",
-    "categories": ["utilities", "productivity", "education"],
+    "categories": ["utilities", "productivity", "lifestyle", "education"],
     "icons": [
         {
             "src": "android-chrome-192x192.png",
@@ -47,31 +47,31 @@
     ],
     "shortcuts": [
         {
-            "name": "Basic Calculator",
-            "short_name": "Basic",
-            "description": "Add, subtract, multiply, divide",
-            "url": "/calculator/calculator/basic",
+            "name": "World Clock",
+            "short_name": "Clock",
+            "description": "Live time in 50+ cities and capitals",
+            "url": "/time/world-clock",
             "icons": [{ "src": "favicon-192x192.png", "sizes": "192x192", "type": "image/png" }]
         },
         {
-            "name": "BMI Calculator",
-            "short_name": "BMI",
-            "description": "Body Mass Index from height and weight",
-            "url": "/calculator/calculator/bmi",
+            "name": "Time Zone Converter",
+            "short_name": "Convert",
+            "description": "Convert a time between any two zones",
+            "url": "/time/timezone",
             "icons": [{ "src": "favicon-192x192.png", "sizes": "192x192", "type": "image/png" }]
         },
         {
-            "name": "Loan / EMI",
-            "short_name": "EMI",
-            "description": "Estimate monthly payments and total interest",
-            "url": "/calculator/calculator/loan",
+            "name": "Meeting Planner",
+            "short_name": "Planner",
+            "description": "Find a time that works in every time zone",
+            "url": "/plan",
             "icons": [{ "src": "favicon-192x192.png", "sizes": "192x192", "type": "image/png" }]
         },
         {
-            "name": "Percentage",
-            "short_name": "Percent",
-            "description": "Percentages, increases, decreases and differences",
-            "url": "/calculator/calculator/percentage",
+            "name": "Countdown Timer",
+            "short_name": "Countdown",
+            "description": "Count down to a date, event or deadline",
+            "url": "/time/countdown",
             "icons": [{ "src": "favicon-192x192.png", "sizes": "192x192", "type": "image/png" }]
         }
     ]

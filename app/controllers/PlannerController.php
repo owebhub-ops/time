@@ -55,7 +55,7 @@ final class PlannerController extends BaseController
         ]);
     }
 
-    public function view(string $slug): string
+    public function showSaved(string $slug): string
     {
         $slug = preg_replace('/[^a-z0-9]/i', '', $slug) ?? $slug;
         try {

@@ -16,12 +16,12 @@ require_once BASE_PATH . '/config/database.php';
 require_once BASE_PATH . '/config/constants.php';
 
 // Bootstrap values
-$appName = config('app.name', 'MyPHPApp');
+$appName = config('app.name', 'Time.OnlineWebHub');
 $debug   = (bool) config('app.debug', false);
 
 // Session config with safe defaults
 $sessionCfg = config('app.session', []) + [
-    'name'     => 'phpsess_default',
+    'name'     => 'phpsess_timehub',
     'lifetime' => 120,
     'secure'   => false,
 ];
@@ -72,13 +72,13 @@ $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
 if (str_contains($accept, 'text/markdown')) {
     $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
     $path = parse_url($requestUri, PHP_URL_PATH) ?: '/';
-    
+
     $markdownContent = getMarkdownContent($path);
     if ($markdownContent !== null) {
         header('Content-Type: text/markdown; charset=utf-8');
         header('Vary: Accept');
         // Link header for llms.txt (RFC 8288)
-        $baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
+        $baseUrl = rtrim((string) config('app.url', 'https://time.onlinewebhub.com'), '/');
         header('Link: <' . $baseUrl . '/llms.txt>; rel="alternate"; type="text/markdown"; title="LLMs.txt"');
         echo $markdownContent;
         exit;
@@ -86,7 +86,7 @@ if (str_contains($accept, 'text/markdown')) {
 }
 
 // Add Link header for llms.txt on all responses (RFC 8288)
-$baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
+$baseUrl = rtrim((string) config('app.url', 'https://time.onlinewebhub.com'), '/');
 header('Link: <' . $baseUrl . '/llms.txt>; rel="alternate"; type="text/markdown"; title="LLMs.txt"', false);
 
 /**
@@ -94,58 +94,52 @@ header('Link: <' . $baseUrl . '/llms.txt>; rel="alternate"; type="text/markdown"
  */
 function getMarkdownContent(string $path): ?string
 {
-    $baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
-    $siteName = config('app.name', 'OnlineWebHub Calculators');
-    
+    $baseUrl  = rtrim((string) config('app.url', 'https://time.onlinewebhub.com'), '/');
+    $siteName = config('app.name', 'Time.OnlineWebHub');
+
     // Normalize path
     $path = '/' . ltrim($path, '/');
-    
+
     switch ($path) {
         case '/':
         case '/index.php':
             return <<<MD
 # $siteName
 
-> Professional-grade calculators for finance, health, science and everyday decisions.
-> Free to use, no accounts, no ads, no tracking. All calculations run in the browser.
+> DST-correct world clocks, timezone conversion and meeting planning for global teams.
+> Free to use, no account required, no ads. Every result is computed with the IANA timezone database.
 
-$siteName is a free suite of 12 web-based calculators covering arithmetic, finance, health and date math. Every formula is documented and reviewed against primary sources. No sign-up is required, and no calculation inputs are stored on the server.
+$siteName is a focused suite of time utilities. Convert any local datetime between IANA timezones with shareable permalinks, compare live clocks in 320 cities, and find meeting times that fall inside business hours everywhere. DST spring-forward gaps and fall-back folds are detected and flagged, never guessed with fixed offsets. Optional free accounts sync saved clocks and meeting plans across devices.
 
 ## Core pages
 
-- [Home]($baseUrl/): Directory of all calculators with search.
-- [About]($baseUrl/about): Who we are, why we built this, and our accuracy commitments.
+- [Home]($baseUrl/): Directory of all time tools with search.
+- [About]($baseUrl/about): Who we are and our accuracy commitments.
 - [Contact]($baseUrl/contact): Support form and info@onlinewebhub.com.
-- [FAQ]($baseUrl/faq): Common questions about accuracy, privacy and usage.
+- [FAQ]($baseUrl/faq): Common questions about accuracy, DST and privacy.
 - [Privacy Policy]($baseUrl/privacy): What we collect (very little) and why.
 - [Terms of Service]($baseUrl/terms): Usage rules and disclaimers.
 - [Cookie Policy]($baseUrl/cookies): The two cookies we set.
 
-## Calculators
+## Time tools
 
-- [Basic Calculator]($baseUrl/calculator/basic): Addition, subtraction, multiplication, division.
-- [Scientific Calculator]($baseUrl/calculator/scientific): Trigonometry, powers, logarithms, constants.
-- [Percentage Calculator]($baseUrl/calculator/percentage): Percentages, increases, decreases, differences.
-- [Loan / EMI Calculator]($baseUrl/calculator/loan): Monthly payment and total interest from principal, rate and term.
-- [BMI Calculator]($baseUrl/calculator/bmi): Body Mass Index from height and weight, with WHO categories.
-- [Age Calculator]($baseUrl/calculator/age): Exact age in years, months and days from a birth date.
-- [Unit Converter]($baseUrl/calculator/unit): Length, weight, temperature conversions.
-- [Currency Converter]($baseUrl/calculator/currency): Mock exchange rates between common currencies.
-- [Date Difference]($baseUrl/calculator/date-diff): Days, weeks and months between two dates.
-- [Tax Calculator]($baseUrl/calculator/tax): Compute tax on price or salary.
-- [Tip Splitter]($baseUrl/calculator/tip): Split a bill and tip across people.
-- [GPA Calculator]($baseUrl/calculator/gpa): Weighted GPA from grades and credits.
+- [World Clock]($baseUrl/): Live time in Tokyo, London, New York, Delhi, Sydney and any city you add.
+- [Time Zone Converter]($baseUrl/convert): Convert a local datetime between any IANA timezones; shareable permalinks.
+- [Meeting Planner]($baseUrl/plan): 24-hour business-hours overlap grid for 2–8 cities, with the 3 best slots.
+- [City Directory]($baseUrl/cities): 320 cities with current time, UTC offset and DST status.
+- [City pages]($baseUrl/city/tokyo): Live time, next DST change, sunrise/sunset and popular conversions per city.
+- [Timezone pages]($baseUrl/timezone/Asia/Tokyo): Current time, offset, DST schedule and abbreviations per IANA zone.
+- [Search]($baseUrl/search?q=tokyo): Search cities and timezones.
+- [JSON API]($baseUrl/api/v1/now?tz=Asia/Tokyo): /api/v1/now, /convert, /cities, /planner, /timezones (rate-limited).
 
 ## Contact
 
 - Email: info@onlinewebhub.com
-- Phone: +1-555-0123
 - Website: $baseUrl
-- Response time: 1–2 business days
 
 ## Optional
 
-- [Source notes]($baseUrl/about): Each calculator's formula and source are documented on its page.
+- [Source notes]($baseUrl/about): Each tool's formula and time zone data source are documented on its page.
 - [Sitemap]($baseUrl/sitemap.xml): Full URL list.
 MD;
 
@@ -153,27 +147,26 @@ MD;
             return <<<MD
 # About $siteName
 
-> Independent, ad-free calculators with transparent formulas. Learn our accuracy standards, privacy stance and how the suite is built.
+> Independent, ad-free time tools with transparent methods. Learn our accuracy standards, privacy stance and how the suite is built.
 
 ## Why we built this
 
-Most online calculators are cluttered with ads, trackers, and opaque formulas. We wanted a clean, fast, and trustworthy alternative — calculators that show their work.
+Most online time converters are cluttered with ads, trackers, and opaque logic. We wanted a clean, fast, and trustworthy alternative — tools that show their work and cite the IANA time zone database.
 
 ## Our commitments
 
-- **Accuracy**: Every formula is documented and reviewed against primary sources (ISO, IEEE, WHO, IRS, etc.).
-- **Privacy**: No accounts, no tracking, no calculation data stored on our servers. All math runs in your browser.
-- **Transparency**: Source notes and assumptions are linked from each calculator page.
+- **Accuracy**: Time zone data is sourced from the IANA tz database and refreshed on each release. Date math follows ISO-8601 where applicable.
+- **Privacy**: Optional accounts only; guest tools need no sign-up and store nothing server-side. IPs in event logs are HMAC-hashed.
+- **Transparency**: Source notes and assumptions are linked from each tool page.
 - **Accessibility**: Semantic HTML, keyboard navigation, and WCAG AA contrast.
 
 ## The team
 
-$siteName is built and maintained by a small team of engineers and domain experts. We're not a VC-backed startup — we're a sustainable, independent project.
+$siteName is built and maintained by a small team of engineers and time-keeping enthusiasts. We're an independent, sustainable project.
 
 ## Contact
 
 - Email: info@onlinewebhub.com
-- Phone: +1-555-0123
 - Website: $baseUrl
 MD;
 
@@ -181,12 +174,11 @@ MD;
             return <<<MD
 # Contact Us — Support & Feedback
 
-> Questions about a calculator, a wrong result, or a partnership idea? Email info@onlinewebhub.com — we reply within 1–2 business days.
+> Questions about a time tool, a wrong result, or a partnership idea? Email info@onlinewebhub.com — we reply within 1–2 business days.
 
 ## Get in touch
 
 **Email**: [info@onlinewebhub.com](mailto:info@onlinewebhub.com)  
-**Phone**: [+1-555-0123](tel:+1-555-0123)  
 **Website**: [$baseUrl]($baseUrl)
 
 **Support hours**: Mon–Fri, 9am–6pm UTC  
@@ -198,10 +190,10 @@ Visit [$baseUrl/contact]($baseUrl/contact) to send us a message directly.
 
 ## Common inquiries
 
-- **Bug reports**: Include the calculator name, inputs used, expected vs actual result.
-- **Feature requests**: Tell us what calculator or feature you'd like to see.
+- **Bug reports**: Include the tool name, inputs used, your time zone, and expected vs actual result.
+- **Feature requests**: Tell us what time tool or feature you'd like to see.
 - **Partnerships**: We're open to educational and non-profit collaborations.
-- **Accuracy questions**: Each calculator page links to its source notes.
+- **Accuracy questions**: Each tool page links to its source notes.
 MD;
 
         default:

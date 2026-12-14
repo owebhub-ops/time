@@ -28,7 +28,7 @@ $router->get('/convert', [ConverterController::class, 'show']);
 $router->get('/convert/{rest:.+}', [ConverterController::class, 'permalink']);
 $router->get('/plan', [PlannerController::class, 'show']);
 $router->post('/plan', [PlannerController::class, 'save']);
-$router->get('/plan/{slug}', [PlannerController::class, 'view']);
+$router->get('/plan/{slug}', [PlannerController::class, 'showSaved']);
 $router->get('/cities', [CityController::class, 'index']);
 $router->get('/city/{slug}', [CityController::class, 'show']);
 $router->get('/timezone/{iana:.+}', [TimezoneController::class, 'show']);

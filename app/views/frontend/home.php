@@ -96,3 +96,18 @@ use App\Helpers\TimeHelper;
         <p class="used-by">Used by remote teams, support desks, sales and recruiting across every timezone.</p>
     </div>
 </section>
+
+<section class="section section-alt" id="faq">
+    <div class="container">
+        <h2 class="section-title-lg text-center">Frequently asked questions</h2>
+        <?php $faqFirst = true; ?>
+        <?php foreach (($faqItems ?? []) as $faq): ?>
+            <details class="faq-item"<?= $faqFirst ? ' open' : '' ?>>
+                <summary class="faq-q"><?= e($faq['q']) ?></summary>
+                <div class="faq-a"><p><?= e($faq['a']) ?></p></div>
+            </details>
+            <?php $faqFirst = false; ?>
+        <?php endforeach; ?>
+        <p class="text-center">More answers on the <a href="<?= base_url('faq') ?>">FAQ page</a> — or email us at <a href="mailto:info@onlinewebhub.com">info@onlinewebhub.com</a>.</p>
+    </div>
+</section>

@@ -1,45 +1,49 @@
-# OnlineWebHub Calculators
+# OWH Time - OnlineWebHub
 
-> Professional-grade calculators for finance, health, science and everyday decisions.
-> Free to use, no accounts, no ads, no tracking. All calculations run in the browser.
+> DST-correct world clock, timezone converter and meeting planner for global teams.
+> All conversions use the IANA timezone database (PHP DateTimeZone / browser Intl) - never manual offset math.
 
-OnlineWebHub Calculators is a free suite of 12 web-based calculators covering
-arithmetic, finance, health and date math. Every formula is documented and reviewed
-against primary sources. No sign-up is required, and no calculation inputs are stored
-on the server.
+OWH Time (time.onlinewebhub.com) is a free time utility suite by OnlineWebHub. Search 320 cities / 185 timezones, convert any local time between IANA zones with shareable permalink URLs, and find meeting slots that fall inside business hours everywhere. No account required for tools; optional free accounts sync saved clocks and plans.
 
 ## Core pages
 
-- [Home](https://onlinewebhub.com/calculator/): Directory of all calculators with search.
-- [About](https://onlinewebhub.com/calculator/about): Who we are, why we built this, and our accuracy commitments.
-- [Contact](https://onlinewebhub.com/calculator/contact): Support form and info@onlinewebhub.com.
-- [FAQ](https://onlinewebhub.com/calculator/faq): Common questions about accuracy, privacy and usage.
-- [Privacy Policy](https://onlinewebhub.com/calculator/privacy): What we collect (very little) and why.
-- [Terms of Service](https://onlinewebhub.com/calculator/terms): Usage rules and disclaimers.
-- [Cookie Policy](https://onlinewebhub.com/calculator/cookies): The two cookies we set.
+- [World Clock](https://time.onlinewebhub.com/): Live clocks for Tokyo, London, New York, Delhi, Sydney and any city you add.
+- [Timezone Converter](https://time.onlinewebhub.com/convert): Convert a local datetime between IANA timezones. Permalinks look like /convert/2026-06-15T15:00@Asia/Kolkata/to/America/Los_Angeles,Europe/London.
+- [Meeting Planner](https://time.onlinewebhub.com/plan): 24-hour UTC grid for 2–8 cities, business-hours overlap, closest window and 3 best slots. Example: /plan?cities=new-york,london,delhi,tokyo&hours=9-18.
+- [City Directory](https://time.onlinewebhub.com/cities): 320 cities with current local time, offset and DST status.
+- [Search](https://time.onlinewebhub.com/search?q=tokyo): Search cities and timezones.
+- [About](https://time.onlinewebhub.com/about): Who we are and our accuracy commitments.
+- [Contact](https://time.onlinewebhub.com/contact): Support form and info@onlinewebhub.com.
+- [FAQ](https://time.onlinewebhub.com/faq): DST gaps/folds, business-hours definitions, privacy.
+- [Privacy Policy](https://time.onlinewebhub.com/privacy), [Terms of Service](https://time.onlinewebhub.com/terms), [Cookie Policy](https://time.onlinewebhub.com/cookies).
 
-## Calculators
+## Timezone pages
 
-- [Basic Calculator](https://onlinewebhub.com/calculator/calculator/basic): Addition, subtraction, multiplication, division.
-- [Scientific Calculator](https://onlinewebhub.com/calculator/calculator/scientific): Trigonometry, powers, logarithms, constants.
-- [Percentage Calculator](https://onlinewebhub.com/calculator/calculator/percentage): Percentages, increases, decreases, differences.
-- [Loan / EMI Calculator](https://onlinewebhub.com/calculator/calculator/loan): Monthly payment and total interest from principal, rate and term.
-- [BMI Calculator](https://onlinewebhub.com/calculator/calculator/bmi): Body Mass Index from height and weight, with WHO categories.
-- [Age Calculator](https://onlinewebhub.com/calculator/calculator/age): Exact age in years, months and days from a birth date.
-- [Unit Converter](https://onlinewebhub.com/calculator/calculator/unit): Length, weight, temperature conversions.
-- [Currency Converter](https://onlinewebhub.com/calculator/calculator/currency): Mock exchange rates between common currencies.
-- [Date Difference](https://onlinewebhub.com/calculator/calculator/date-diff): Days, weeks and months between two dates.
-- [Tax Calculator](https://onlinewebhub.com/calculator/calculator/tax): Compute tax on price or salary.
-- [Tip Splitter](https://onlinewebhub.com/calculator/calculator/tip): Split a bill and tip across people.
-- [GPA Calculator](https://onlinewebhub.com/calculator/calculator/gpa): Weighted GPA from grades and credits.
+Every IANA zone has a page, e.g. [Asia/Tokyo](https://time.onlinewebhub.com/timezone/Asia/Tokyo), [America/New_York](https://time.onlinewebhub.com/timezone/America/New_York), [Europe/London](https://time.onlinewebhub.com/timezone/Europe/London): current time, UTC offset, DST schedule, abbreviations, cities in the zone.
+
+Every city has a page, e.g. [Time in Tokyo](https://time.onlinewebhub.com/city/tokyo): live time, offset vs UTC, next DST change, approximate sunrise/sunset, popular conversions, FAQ structured data.
+
+## JSON API (v1)
+
+- `GET /api/v1/now?tz=Asia/Tokyo` - current time in a zone (also server UTC sync).
+- `GET /api/v1/convert?from=2026-06-15T15:00&from_tz=Asia/Kolkata&to=America/Los_Angeles,Europe/London` - conversion results + permalink.
+- `GET /api/v1/cities?q=tok&limit=12` - city search for pickers.
+- `GET /api/v1/planner?cities=tokyo,london,new-york,delhi&start=9&end=18&date=2026-06-15` - 24-column planner grid, overlap, best slots.
+- `GET /api/v1/timezones?q=tokyo` - timezone search. Rate limit 60 req/min/IP; unknown timezone/city returns HTTP 422.
+
+## Accuracy notes
+
+- DST spring-forward gaps: a nonexistent wall time (e.g. 02:30 in America/New_York on 2026-03-08) rolls forward to the first valid instant (03:30 EDT) and the conversion is flagged.
+- DST fall-back folds: an ambiguous wall time resolves to its first occurrence and is flagged.
+- Business hours default 09:00–18:00 local ([start, end)); 22:00–07:00 counts as night, ±2h around business hours as borderline.
+- Sunrise/sunset are approximate (Almanac algorithm) and labelled as such.
 
 ## Contact
 
 - Email: info@onlinewebhub.com
-- Website: https://onlinewebhub.com
-- Response time: 1–2 business days
+- Website: https://time.onlinewebhub.com
 
 ## Optional
 
-- [Source notes](https://onlinewebhub.com/calculator/about): Each calculator's formula and source are documented on its page.
-- [Sitemap](https://onlinewebhub.com/sitemap.xml): Full URL list.
+- [Sitemap](https://time.onlinewebhub.com/sitemap.xml): Full URL list (dynamic).
+- Accounts: saved clocks (/account/clocks) and saved shareable plans (/plan/{slug}, 90-day expiry) sync across devices.

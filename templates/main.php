@@ -46,6 +46,93 @@ $isActive = static function (string $path) use ($currentPath): bool {
     return $currentPath === $path || str_starts_with($currentPath, $path . '/');
 };
 
+$orgId = $appUrl . '/#organization';
+$orgEmail = (string) config('seo.organization_email', 'info@onlinewebhub.com');
+$sameAs = array_values(array_filter((array) config('seo.same_as', ['https://onlinewebhub.com/'])));
+
+$graph = [
+    [
+        '@type' => 'Organization',
+        '@id' => $orgId,
+        'name' => $siteName,
+        'alternateName' => 'OnlineWebHub',
+        'url' => $appUrl . '/',
+        'logo' => [
+            '@type' => 'ImageObject',
+            'url' => asset_url('images/android-chrome-512x512.png'),
+            'width' => 512,
+            'height' => 512,
+        ],
+        'email' => $orgEmail,
+        'contactPoint' => [[
+            '@type' => 'ContactPoint',
+            'contactType' => 'customer support',
+            'email' => $orgEmail,
+            'url' => base_url('contact'),
+            'availableLanguage' => ['en'],
+        ]],
+        'sameAs' => $sameAs,
+        'knowsAbout' => ['World clock', 'Timezone conversion', 'Meeting planning', 'Daylight saving time', 'IANA timezone database'],
+    ],
+    [
+        '@type' => 'WebSite',
+        '@id' => $appUrl . '/#website',
+        'url' => $appUrl . '/',
+        'name' => $siteName,
+        'description' => $desc,
+        'inLanguage' => $lang,
+        'publisher' => ['@id' => $orgId],
+        'potentialAction' => [
+            '@type' => 'SearchAction',
+            'target' => base_url('search') . '?q={search_term_string}',
+            'query-input' => 'required name=search_term_string',
+        ],
+    ],
+    [
+        '@type' => 'WebPage',
+        '@id' => $canonUrl . '#webpage',
+        'url' => $canonUrl,
+        'name' => $pageTitle,
+        'description' => $desc,
+        'inLanguage' => $lang,
+        'isPartOf' => ['@id' => $appUrl . '/#website'],
+        'about' => ['@id' => $orgId],
+    ],
+];
+
+$graphIndexById = [];
+foreach ($graph as $i => $node) {
+    if (!empty($node['@id']) && is_string($node['@id'])) {
+        $graphIndexById[$node['@id']] = $i;
+    }
+}
+$pageNodes = [];
+if (!empty($jsonLd) && is_array($jsonLd)) {
+    if (isset($jsonLd['@graph']) && is_array($jsonLd['@graph'])) {
+        $pageNodes = $jsonLd['@graph'];
+    } elseif (isset($jsonLd['@type'])) {
+        $pageNodes = [$jsonLd];
+    }
+}
+foreach ($pageNodes as $node) {
+    if (!is_array($node)) {
+        continue;
+    }
+    $nodeId = isset($node['@id']) && is_string($node['@id']) ? $node['@id'] : null;
+    if ($nodeId !== null && isset($graphIndexById[$nodeId])) {
+        $existingIdx = $graphIndexById[$nodeId];
+        if (($graph[$existingIdx]['@type'] ?? null) === 'WebPage' && ($node['@type'] ?? null) !== 'WebPage') {
+            $graph[$existingIdx] = $node;
+        }
+        continue;
+    }
+    if ($nodeId !== null) {
+        $graphIndexById[$nodeId] = count($graph);
+    }
+    $graph[] = $node;
+}
+$structuredData = ['@context' => 'https://schema.org', '@graph' => $graph];
+
 $authUser = auth_user();
 $flashBag = \App\Helpers\Session::getFlash();
 if (!empty($_SESSION['flash'])) {
@@ -53,7 +140,7 @@ if (!empty($_SESSION['flash'])) {
     unset($_SESSION['flash']);
 }
 
-$cssVersion = '2026-12-12-time1';
+$cssVersion = '2026-12-12-time3';
 ?>
 <!doctype html>
 <html lang="<?= e($lang) ?>" data-bs-theme="light">
@@ -89,9 +176,7 @@ $cssVersion = '2026-12-12-time1';
         <meta name="twitter:creator" content="<?= e($twitterHandle) ?>">
     <?php endif; ?>
 
-    <?php if (!empty($jsonLd)): ?>
-        <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-    <?php endif; ?>
+    <script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +190,8 @@ $cssVersion = '2026-12-12-time1';
     <link rel="icon" type="image/png" sizes="16x16" href="<?= asset_url('images/favicon-16x16.png') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= asset_url('images/apple-touch-icon.png') ?>">
     <link rel="manifest" href="<?= asset_url('images/site.webmanifest') ?>">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3584384822563781"
+     crossorigin="anonymous"></script>
 </head>
 
 <body data-base-url="<?= e(rtrim(base_url('/'), '/')) ?>">
@@ -175,6 +262,7 @@ $cssVersion = '2026-12-12-time1';
                         <span class="brand-name"><?= e($siteName) ?></span>
                     </a>
                     <p class="footer-tagline">Every timezone. Every meeting. One click. DST-correct world clocks, conversion and meeting planning for global teams.</p>
+                    <p class="footer-contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:<?= e($orgEmail) ?>"><?= e($orgEmail) ?></a></p>
                 </div>
                 <div class="footer-col">
                     <h4>Product</h4>
@@ -222,5 +310,6 @@ $cssVersion = '2026-12-12-time1';
     <script src="<?= asset_url('js/clock.js') ?>?v=<?= $cssVersion ?>" defer></script>
     <script src="<?= asset_url('js/converter.js') ?>?v=<?= $cssVersion ?>" defer></script>
     <script src="<?= asset_url('js/planner.js') ?>?v=<?= $cssVersion ?>" defer></script>
+    <script src="<?= asset_url('js/webmcp.js') ?>?v=<?= $cssVersion ?>" defer></script>
 </body>
 </html>
